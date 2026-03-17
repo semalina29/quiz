@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реклама: индустрия которая не останавливается</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0a0a;
+  --red: #E8001D;
+  --red-soft: rgba(232,0,29,0.08);
+  --red-mid: rgba(232,0,29,0.3);
+  --surface: #ffffff;
+  --surface2: #f5f5f5;
+  --surface3: #eeeeee;
+  --text: #111111;
+  --text2: #444444;
+  --muted: #888888;
+  --border: #e0e0e0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Manrope', sans-serif; background: #ebebeb; color: var(--text); min-height: 100vh; }
+
+/* HEADER */
+.hdr { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: var(--black); position: sticky; top: 0; z-index: 100; }
+.hdr-logo { font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 900; letter-spacing: 0.06em; color: #fff; line-height: 1.5; }
+.hdr-logo span { color: var(--red); }
+.hdr-prog { display: flex; align-items: center; gap: 0.65rem; }
+.prog-track { width: 130px; height: 3px; background: rgba(255,255,255,0.18); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--red); border-radius: 3px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+.prog-txt { font-family: 'Unbounded', sans-serif; font-size: 0.52rem; color: rgba(255,255,255,0.45); white-space: nowrap; }
+
+/* INTRO */
+.intro { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 2.5rem; }
+.intro-box { background: var(--black); border-radius: 20px; padding: 2.75rem 2.5rem; color: #fff; position: relative; overflow: hidden; }
+.intro-box::after { content: ''; position: absolute; top: -80px; right: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(232,0,29,0.2) 0%, transparent 70%); pointer-events: none; }
+.intro-tag { display: inline-block; font-family: 'Unbounded', sans-serif; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); border: 1px solid rgba(232,0,29,0.4); padding: 0.28rem 0.8rem; border-radius: 20px; margin-bottom: 1.4rem; }
+.intro h1 { font-family: 'Unbounded', sans-serif; font-size: clamp(1.5rem, 4vw, 2.7rem); font-weight: 900; line-height: 1.18; margin-bottom: 1rem; }
+.intro h1 span { color: var(--red); }
+.intro p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.75; max-width: 540px; margin-bottom: 2rem; }
+.intro-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.isv { font-family: 'Unbounded', sans-serif; font-size: 1.35rem; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 0.22rem; }
+.isl { font-size: 0.62rem; color: rgba(255,255,255,0.4); line-height: 1.4; }
+.btn-start { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--red); color: #fff; font-family: 'Unbounded', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; padding: 0.85rem 2rem; border-radius: 8px; border: none; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,0,29,0.45); }
+.intro-note { margin-top: 0.8rem; font-size: 0.65rem; color: rgba(255,255,255,0.3); }
+
+/* QUIZ */
+.quiz-wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; display: none; }
+.q-card { animation: fadeUp 0.3s ease both; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.q-head { background: var(--black); border-radius: 14px 14px 0 0; padding: 1.2rem 1.5rem 1rem; }
+.q-num { font-family: 'Unbounded', sans-serif; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.15em; color: rgba(232,0,29,0.9); margin-bottom: 0.45rem; text-transform: uppercase; }
+.q-text { font-family: 'Unbounded', sans-serif; font-size: clamp(0.9rem, 2.4vw, 1.25rem); font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 0.3rem; }
+.q-sub { font-size: 0.78rem; color: rgba(255,255,255,0.38); line-height: 1.5; }
+.q-body { background: var(--surface); border-radius: 0 0 14px 14px; padding: 1.2rem 1.5rem 1.5rem; box-shadow: 0 3px 18px rgba(0,0,0,0.08); }
+
+/* OPTIONS */
+.options { display: flex; flex-direction: column; gap: 0.55rem; }
+.opt { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; background: var(--surface2); border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.17s; }
+.opt:hover:not(.disabled) { border-color: #bbb; background: #e9e9e9; transform: translateX(3px); }
+.opt.correct { background: #f0faf6; border-color: #10b981; }
+.opt.wrong { background: #fff4f4; border-color: #ef4444; }
+.opt.disabled { cursor: default; }
+.opt-l { width: 28px; height: 28px; border-radius: 6px; background: var(--surface3); border: 1.5px solid #ddd; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 700; color: var(--text2); flex-shrink: 0; transition: all 0.17s; }
+.opt.correct .opt-l { background: #d1fae5; border-color: #10b981; color: #047857; }
+.opt.wrong .opt-l { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+.opt-t { font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.4; flex: 1; }
+.opt-i { font-size: 0.95rem; flex-shrink: 0; opacity: 0; transition: opacity 0.2s; }
+.opt.correct .opt-i, .opt.wrong .opt-i { opacity: 1; }
+
+/* ANSWER */
+.ab { display: none; margin-top: 1.2rem; animation: fadeUp 0.28s ease both; }
+.ab.show { display: block; }
+.verdict { display: flex; align-items: center; gap: 0.6rem; padding: 0.65rem 0.95rem; border-radius: 9px; margin-bottom: 1rem; font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 700; }
+.verdict.ok { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; }
+.verdict.no { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+
+/* INSIGHT CARD */
+.insight { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1.3rem; margin-bottom: 0.7rem; }
+.ititle { font-family: 'Unbounded', sans-serif; font-size: 0.56rem; font-weight: 700; letter-spacing: 0.08em; color: var(--red); text-transform: uppercase; margin-bottom: 0.7rem; }
+.itext { font-size: 0.84rem; color: var(--text2); line-height: 1.75; margin-bottom: 0.85rem; }
+.itext strong { color: var(--text); }
+.itext em { color: var(--red); font-style: normal; font-weight: 700; }
+
+/* TIMELINE */
+.tl { position: relative; padding-left: 1.35rem; margin: 0.8rem 0; }
+.tl::before { content: ''; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--red), rgba(232,0,29,0.1)); }
+.tli { position: relative; margin-bottom: 0.7rem; padding-left: 0.7rem; }
+.tli::before { content: ''; position: absolute; left: -0.78rem; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); border: 2px solid #fff; }
+.tly { font-family: 'Unbounded', sans-serif; font-size: 0.53rem; font-weight: 700; color: var(--red); margin-bottom: 0.12rem; }
+.tlf { font-size: 0.77rem; color: var(--text2); line-height: 1.5; }
+
+/* BARS */
+.drow { display: flex; flex-direction: column; gap: 0.52rem; margin: 0.8rem 0; }
+.bi { display: flex; align-items: center; gap: 0.6rem; }
+.bl { font-size: 0.69rem; color: var(--text2); width: 135px; flex-shrink: 0; line-height: 1.3; }
+.bt { flex: 1; height: 7px; background: #e0e0e0; border-radius: 7px; overflow: hidden; }
+.bf { height: 100%; border-radius: 7px; background: var(--red); width: 0; transition: width 0.85s cubic-bezier(.4,0,.2,1); }
+.bf.g { background: #10b981; }
+.bf.y { background: #f59e0b; }
+.bf.b { background: #3b82f6; }
+.bf.p { background: #8b5cf6; }
+.bf.r2 { background: #ef4444; }
+.bv { font-family: 'Unbounded', sans-serif; font-size: 0.58rem; font-weight: 700; color: var(--text); width: 60px; text-align: right; flex-shrink: 0; }
+
+/* STAT GRID */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(128px,1fr)); gap: 0.55rem; margin: 0.8rem 0; }
+.sbox { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; text-align: center; }
+.sbv { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; font-weight: 900; color: var(--red); line-height: 1; margin-bottom: 0.28rem; }
+.sbl { font-size: 0.62rem; color: var(--muted); line-height: 1.4; }
+
+/* IMAGE GRID */
+.igrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 0.55rem; margin: 0.8rem 0; }
+.icard { border-radius: 9px; overflow: hidden; background: #fff; border: 1px solid var(--border); }
+.icard img { width: 100%; height: 125px; object-fit: cover; display: block; }
+.icap { padding: 0.4rem 0.5rem; font-size: 0.6rem; color: var(--muted); line-height: 1.35; }
+
+/* QUOTE */
+.bquote { border-left: 3px solid var(--red); padding: 0.7rem 0.95rem; margin: 0.8rem 0; background: #fff7f7; border-radius: 0 8px 8px 0; font-size: 0.86rem; font-weight: 600; color: var(--text); line-height: 1.65; font-style: italic; }
+
+/* AS QUOTE */
+.asq { background: var(--black); border-radius: 12px; padding: 1.2rem 1.3rem; margin: 0.8rem 0; position: relative; overflow: hidden; }
+.asq::before { content: '"'; position: absolute; top: -12px; left: 8px; font-size: 5.5rem; font-family: Georgia, serif; color: rgba(232,0,29,0.1); line-height: 1; pointer-events: none; }
+.asqt { font-size: 0.84rem; color: rgba(255,255,255,0.82); line-height: 1.75; font-style: italic; margin-bottom: 0.6rem; position: relative; z-index: 1; }
+.asqa { font-family: 'Unbounded', sans-serif; font-size: 0.56rem; font-weight: 700; color: var(--red); }
+
+/* SOURCE */
+.src { display: inline-flex; align-items: center; gap: 0.22rem; font-size: 0.58rem; color: var(--muted); background: #fff; border: 1px solid var(--border); padding: 0.18rem 0.55rem; border-radius: 20px; margin-top: 0.35rem; }
+
+/* SUPER CONCLUSION — БЕЛЫЙ ФОН */
+.sc {
+  background: var(--red);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  margin: 1rem 0 0.5rem;
+  text-align: center;
+}
+.sc-t {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(0.9rem, 2.4vw, 1.15rem);
+  font-weight: 400;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.65;
+}
+.sc-t strong {
+  font-weight: 900;
+  color: #ffffff;
+}
+.sc-t span { color: #ffffff; font-weight: 900; }
+
+/* NEXT BTN */
+.btn-next { display: inline-flex; align-items: center; gap: 0.45rem; background: var(--red); color: #fff; font-family: 'Unbounded', sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.78rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; margin-top: 1.2rem; transition: transform 0.15s, box-shadow 0.15s; }
+.btn-next:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(232,0,29,0.4); }
+
+/* SCORE */
+.score-screen { display: none; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 5rem; animation: fadeUp 0.35s ease both; }
+.score-screen.show { display: block; }
+.scard { background: var(--black); border-radius: 20px; padding: 2.5rem 2rem; color: #fff; text-align: center; margin-bottom: 1rem; position: relative; overflow: hidden; }
+.scard::before { content: ''; position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%); width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(232,0,29,0.12) 0%, transparent 70%); pointer-events: none; }
+.scirc { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--red); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 1.2rem; background: rgba(232,0,29,0.07); }
+.snum { font-family: 'Unbounded', sans-serif; font-size: 2rem; font-weight: 900; color: var(--red); line-height: 1; }
+.sden { font-size: 0.62rem; color: rgba(255,255,255,0.38); }
+.stit { font-family: 'Unbounded', sans-serif; font-size: 1.2rem; font-weight: 900; margin-bottom: 0.6rem; line-height: 1.3; }
+.ssub { font-size: 0.83rem; color: rgba(255,255,255,0.48); line-height: 1.7; max-width: 460px; margin: 0 auto; }
+.fmsg { background: var(--surface); border-radius: 14px; padding: 1.6rem; margin-top: 0.7rem; border: 1px solid var(--border); text-align: center; }
+.fmsg-t { font-family: 'Unbounded', sans-serif; font-size: 0.9rem; font-weight: 900; color: var(--text); margin-bottom: 0.7rem; line-height: 1.4; }
+.fmsg-t span { color: var(--red); }
+.fmsg-p { font-size: 0.84rem; color: var(--text2); line-height: 1.75; margin-bottom: 1.2rem; }
+.btn-restart { display: inline-flex; align-items: center; gap: 0.45rem; background: transparent; border: 1.5px solid #ccc; color: var(--muted); font-family: 'Unbounded', sans-serif; font-size: 0.56rem; font-weight: 700; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.btn-restart:hover { border-color: var(--red); color: var(--red); }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">ШКОЛА<br><span>АЛЕКСАНДРЫ САМОРОДОВОЙ</span></div>
+  <div class="hdr-prog">
+    <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+    <div class="prog-txt" id="ptxt">0 / 12</div>
+  </div>
+</div>
+
+<div class="intro" id="intro">
+  <div class="intro-box">
+    <div class="intro-tag">Квиз · 12 вопросов · ~8 минут</div>
+    <h1>Реклама:<br><span>индустрия</span><br>которая не останавливается</h1>
+    <p>Проверьте что вы знаете о рынке рекламы. Реальные данные из отчётов DataReportal, АКАР, Statista — и неожиданные факты из истории.</p>
+    <div class="intro-stats">
+      <div><div class="isv">$740B</div><div class="isl">мировой рынок<br>рекламы 2025</div></div>
+      <div><div class="isv">904 млрд ₽</div><div class="isl">рынок России<br>2024 год</div></div>
+      <div><div class="isv">+24%</div><div class="isl">рост рынка РФ<br>год к году</div></div>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Начать квиз →</button>
+    <div class="intro-note">Это не экзамен — это 8 минут полезных открытий про индустрию</div>
+  </div>
+</div>
+
+<div class="quiz-wrap" id="qWrap"><div id="qCont"></div></div>
+
+<div class="score-screen" id="scoreScr">
+  <div class="scard">
+    <div class="scirc"><div class="snum" id="sNum">0</div><div class="sden" id="sDen">из 12</div></div>
+    <div class="stit" id="sTit"></div>
+    <div class="ssub" id="sSub"></div>
+  </div>
+  <div class="fmsg">
+    <div class="fmsg-t">Теперь вы знаете:<br><span>реклама — это триллионный рынок, который не останавливается никогда</span></div>
+    <div class="fmsg-p">Если хотите узнать как стать таким специалистом — оставайтесь в этом канале и активничайте в нём каждый день.<br>Вас ещё много что шокирует.</div>
+    <button class="btn-restart" onclick="restart()">↺ Пройти ещё раз</button>
+  </div>
+</div>
+
+<script>
+const Q = [
+{
+  q:"Когда появилась первая реклама в истории человечества?",
+  sub:"Выберите наиболее близкий ответ",
+  opts:["В XIX веке — с появлением первых газет","В XV веке — после изобретения печатного станка","Ещё до нашей эры — в Древнем Египте и Греции","В XX веке — с появлением телевидения"],
+  c:2, vok:"Именно! Реклама старше, чем вы думаете", vno:"На самом деле реклама появилась гораздо раньше",
+  body:`<div class="ititle">📜 4000 лет непрерывной истории рекламы</div>
+<div class="itext">Реклама родилась вместе с торговлей. <strong>Первые рекламные тексты найдены в Древнем Египте</strong> — за 2000 лет до нашей эры. В Помпеях найдены вывески таверн и лавок — это наружная реклама I века н.э. В Древней Греции глашатаи ходили по площадям и громко рекламировали товары.</div>
+<div class="igrid">
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Acropolis_from_the_west.jpg/320px-Acropolis_from_the_west.jpg" onerror="this.style.height='0'"><div class="icap">Древняя Греция — глашатаи и вывески, ~500 до н.э.</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Pompeii_-_Street_-_Via_dell%27Abbondanza.jpg/320px-Pompeii_-_Street_-_Via_dell%27Abbondanza.jpg" onerror="this.style.height='0'"><div class="icap">Помпеи, I в. н.э. — вывески и граффити с рекламой</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/240px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg" onerror="this.style.height='0'"><div class="icap">1472 — первое печатное объявление в Англии</div></div>
+</div>
+<div class="tl">
+  <div class="tli"><div class="tly">~2000 лет до н.э.</div><div class="tlf">Египет, Мемфис: рекламные тексты на стелах — объявления о продаже рабов и товаров</div></div>
+  <div class="tli"><div class="tly">I в. до н.э. — I в. н.э.</div><div class="tlf">Греция, Рим, Помпеи: глашатаи на площадях, вывески, граффити-реклама на стенах городов. Более 3000 рекламных надписей найдено в Помпеях</div></div>
+  <div class="tli"><div class="tly">X–XI вв.</div><div class="tlf">Россия: зазывалы на рынках — «громкий голос и убедительность». Те же требования, что и сейчас</div></div>
+  <div class="tli"><div class="tly">1440–1472</div><div class="tlf">Гутенберг изобретает печатный станок. Первое печатное объявление в Англии — продажа молитвенников</div></div>
+  <div class="tli"><div class="tly">1612–1631</div><div class="tlf">Франция: первые газеты с рекламными объявлениями. «La Gazette» — первый регулярный рекламный носитель</div></div>
+  <div class="tli"><div class="tly">XVIII в.</div><div class="tlf">Россия, газета «Ведомости» Петра I: первая печатная реклама в России. К концу XIX в. некоторые газеты издавались полностью на деньги рекламодателей</div></div>
+  <div class="tli"><div class="tly">XIX в.</div><div class="tlf">Промышленная революция: реклама становится двигателем массовой экономики. Появляются первые агентства и бренды</div></div>
+  <div class="tli"><div class="tly">XX–XXI вв.</div><div class="tlf">Радио → ТВ → интернет → блогеры → AI. Каждый новый носитель рождает новый рекламный рынок. $740 млрд в 2025</div></div>
+</div>
+<div class="sc"><div class="sc-t">4000 лет истории — реклама пережила все войны, кризисы, революции и смену технологий.<br><br><span>Ни одна другая профессия не может похвастаться таким стажем.</span><br><br>Ни один айтишник, ни один юрист, ни один врач — никто не работает в отрасли которой <span>4000 лет</span> и которая всё ещё растёт двузначными темпами. Какая офлайн-профессия может этим похвастаться? Тем более — онлайн?</div></div>
+<div class="src">📚 e-xecutive.ru / marketing-course.ru / exiterra.ru / bonnieandslide.com</div>`
+},
+{
+  q:"Была ли реклама во время Второй мировой войны?",
+  sub:"Как вы думаете — останавливался ли рекламный рынок в кризис?",
+  opts:["Нет — компании прекращали рекламу из-за нехватки денег","Да, но только государственная пропаганда","Да — и коммерческая, и государственная, причём объём рос","Реклама появилась только после войны, в 50-е"],
+  c:2, vok:"Верно! Война не останавливает рекламу — она её меняет", vno:"На самом деле всё наоборот — в кризисы реклама не исчезает",
+  body:`<div class="ititle">⚔️ Реклама в годы войны — и коммерческая, и государственная</div>
+<div class="itext">Во время Второй мировой государственная пропаганда шла <strong>параллельно с огромным объёмом коммерческой рекламы</strong>. Это принципиально важно: пока существует бизнес — существует реклама. Компании не просто не останавливались — они перестраивали месседжи и захватывали внимание аудитории.</div>
+<div class="igrid">
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Rosie_the_Riveter_%28Westinghouse_poster%2C_small%29.jpg/240px-Rosie_the_Riveter_%28Westinghouse_poster%2C_small%29.jpg" onerror="this.style.height='0'"><div class="icap">США 1943 — Westinghouse. Коммерческий бренд + патриотика</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Soviet_WWII_poster.jpg/240px-Soviet_WWII_poster.jpg" onerror="this.style.height='0'"><div class="icap">СССР — военные плакаты: государственная реклама идей и мобилизации</div></div>
+  <div class="icard"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/RIAN_archive_887721_Rosta_windows.jpg/240px-RIAN_archive_887721_Rosta_windows.jpg" onerror="this.style.height='0'"><div class="icap">СССР — «Окна РОСТА»: Маяковский создавал агитплакаты — прообраз нативной рекламы</div></div>
+</div>
+<div class="itext"><strong>США и Европа:</strong> Coca-Cola в 1941 году объявила политику — каждый военнослужащий США должен получить бутылку за 5 центов где бы он ни находился. За годы войны компания открыла 64 разливочных завода по всему миру. Procter&Gamble, Ford, General Motors не прекращали рекламу — они переключили её на военную тематику и укрепляли бренды.</div>
+<div class="itext"><strong>СССР:</strong> Государственная пропаганда была мощнейшим инструментом. «Окна РОСТА», плакаты ТАСС, лозунги — всё это форма государственной рекламы, которая мобилизовала экономику и людей. Параллельно работала и коммерческая реклама советских предприятий и товаров.</div>
+<div class="bquote">Ключевой вывод: государственная пропаганда — это инструмент государства. Коммерческая реклама — инструмент бизнеса. Оба существовали всегда, даже в самые тяжёлые времена. Именно с коммерческой рекламой мы работаем сейчас.</div>
+<div class="sc"><div class="sc-t">В периоды геополитической турбулентности — как сейчас — <span>объём рекламы не падает, он перераспределяется.</span><br><br>Российский рынок 2022–2024 это доказал: западные бренды ушли → их место заняли российские → рынок вырос на 24%.<br><br><span>Реклама — одна из немногих сфер, где деньги текут не переставая.</span><br>Всегда. В любой стране. При любом строе.</div></div>
+<div class="src">📚 marketing-course.ru / историческая хроника / АКАР 2024</div>`
+},
+{
+  q:"Сколько стоит мировой рынок рекламы в 2025 году?",
+  sub:"Речь о совокупных расходах бизнеса на все виды рекламы",
+  opts:["Около $200 миллиардов","Около $740 миллиардов","Около $2 триллионов","Около $100 миллиардов"],
+  c:1, vok:"Именно так! Почти три четверти триллиона долларов", vno:"Цифра гораздо внушительнее",
+  body:`<div class="ititle">💰 Мировой рынок рекламы 2025 — официальные данные</div>
+<div class="itext">По данным <strong>DataReportal (Digital 2025)</strong> и <strong>Statista</strong>, мировые расходы на рекламу в 2025 году превысили <em>$740 миллиардов</em>. К 2035 году рынок удвоится — это официальный прогноз.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">$740B</div><div class="sbl">Мировой рынок рекламы 2025</div></div>
+  <div class="sbox"><div class="sbv">+10%</div><div class="sbl">Рост год к году 2024→2025</div></div>
+  <div class="sbox"><div class="sbv">$1,6T</div><div class="sbl">Прогноз к 2035 (Precedence Research)</div></div>
+  <div class="sbox"><div class="sbv">×2,2</div><div class="sbl">Рост рынка за 10 лет</div></div>
+</div>
+<div class="ititle" style="margin-top:1rem">📈 Прогноз роста мирового рынка рекламы (официальный)</div>
+<div class="drow">
+  <div class="bi"><div class="bl">2020 (база)</div><div class="bt"><div class="bf" data-w="25"></div></div><div class="bv">$374B</div></div>
+  <div class="bi"><div class="bl">2023</div><div class="bt"><div class="bf" data-w="46"></div></div><div class="bv">$650B</div></div>
+  <div class="bi"><div class="bl">2025 (факт)</div><div class="bt"><div class="bf" data-w="54"></div></div><div class="bv">$740B</div></div>
+  <div class="bi"><div class="bl">2030 (прогноз)</div><div class="bt"><div class="bf y" data-w="77"></div></div><div class="bv">~$1,1T</div></div>
+  <div class="bi"><div class="bl">2035 (прогноз)</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">$1,6T</div></div>
+</div>
+<div class="ititle" style="margin-top:1rem">🆚 Реклама vs другие крупные мировые отрасли (2025)</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Реклама (мир)</div><div class="bt"><div class="bf" data-w="100"></div></div><div class="bv">$740B</div></div>
+  <div class="bi"><div class="bl">Кино и стриминг</div><div class="bt"><div class="bf b" data-w="32"></div></div><div class="bv">$238B</div></div>
+  <div class="bi"><div class="bl">Видеоигры</div><div class="bt"><div class="bf p" data-w="25"></div></div><div class="bv">$187B</div></div>
+  <div class="bi"><div class="bl">Музыкальная инд.</div><div class="bt"><div class="bf g" data-w="4"></div></div><div class="bv">$28B</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem"><strong>Рынок рекламы России</strong> при этом растёт быстрее среднемирового: +30% в 2023, +24% в 2024, прогноз 2025 — до <em>1,2–1,7 трлн рублей</em>. Несмотря на санкции и все изменения — рынок не сломался, он перестроился.</div>
+<div class="sc"><div class="sc-t">Рынок рекламы <span>ещё даже не на пике</span>.<br><br>Это один из крупнейших рынков в мире — <span>больше, чем всё мировое кино, все видеоигры и вся музыкальная индустрия вместе взятые.</span><br><br>И он продолжает расти.</div></div>
+<div class="src">📚 DataReportal Digital 2025 / Statista / Precedence Research 2025 / АКАР</div>`
+},
+{
+  q:"Как изменился рынок рекламы в России в 2024 году?",
+  sub:"Данные АКАР — Ассоциации коммуникационных агентств России",
+  opts:["Упал на 15% из-за санкций и ухода западных брендов","Остался на прежнем уровне — нулевой рост","Вырос на 24% и впервые превысил 900 млрд рублей","Вырос на 5–7%, умеренная динамика"],
+  c:2, vok:"Верно! Российский рынок показал рекордный рост", vno:"Реальность оказалась гораздо оптимистичнее",
+  body:`<div class="ititle">🇷🇺 Рынок рекламы России — данные АКАР 2023–2025</div>
+<div class="itext">По данным <strong>АКАР</strong>, рекламный рынок России демонстрирует положительную динамику <em>11 кварталов подряд</em>. В 2024 году рынок достиг <em>903,6 млрд рублей</em> — рост на 24%. Это самый высокий рост за последние годы.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">2022 (шок)</div><div class="bt"><div class="bf r2" data-w="42"></div></div><div class="bv">~380 млрд</div></div>
+  <div class="bi"><div class="bl">2023 (+30%)</div><div class="bt"><div class="bf" data-w="81"></div></div><div class="bv">731 млрд</div></div>
+  <div class="bi"><div class="bl">2024 (+24%)</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">904 млрд</div></div>
+  <div class="bi"><div class="bl">2025 прогноз</div><div class="bt"><div class="bf y" data-w="100"></div></div><div class="bv">~1,2 трлн</div></div>
+</div>
+<div class="ititle" style="margin-top:1rem">📊 Сегменты рынка России 2024</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Интернет-сервисы</div><div class="bt"><div class="bf" data-w="100"></div></div><div class="bv">470 млрд</div></div>
+  <div class="bi"><div class="bl">ТВ + видео</div><div class="bt"><div class="bf b" data-w="61"></div></div><div class="bv">285 млрд</div></div>
+  <div class="bi"><div class="bl">Наружная реклама</div><div class="bt"><div class="bf g" data-w="21"></div></div><div class="bv">97 млрд</div></div>
+  <div class="bi"><div class="bl">Аудиореклама</div><div class="bt"><div class="bf y" data-w="5"></div></div><div class="bv">25 млрд</div></div>
+  <div class="bi"><div class="bl">Реклама у блогеров</div><div class="bt"><div class="bf p" data-w="13"></div></div><div class="bv">57–60 млрд</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem"><strong>Данные 2025:</strong> за 9 месяцев 2025 года рынок вырос ещё на <em>+8%</em> — до 680 млрд рублей. Наружная реклама показала самый высокий рост — <em>+12%</em>. Российский рынок маркетинговых коммуникаций (включая все смежные услуги) в 2024 году превысил <em>2,1 трлн рублей</em>.</div>
+<div class="asq">
+  <div class="asqt">Я не просто так ращу вас универсальными и сильнейшими рекламными специалистами на рынке, которые умеют работать с любой онлайн и офлайн-рекламой — потому что я знаю, куда и как развивается рынок, и где ваши деньги.</div>
+  <div class="asqa">Александра Самородова</div>
+</div>
+<div class="sc"><div class="sc-t">Российский рекламный рынок растёт <span>несмотря на санкции, уход западных брендов и все внешние ограничения.</span><br><br>Их место заняли российские компании. Бюджеты не исчезли — <span>они перешли к тем, кто умеет работать здесь и сейчас.</span></div></div>
+<div class="src">📚 АКАР / АРИР / AdIndex / Sostav.ru 2024–2025</div>`
+},
+{
+  q:"Что происходит с рекламой во время экономических кризисов?",
+  sub:"Посмотрим на реальную динамику рынка в 2020–2022 годах",
+  opts:["Рынок рекламы полностью обнуляется","Рынок временно проседает, но восстанавливается быстрее других отраслей","Реклама никогда не падает — только растёт","Кризисы вообще не влияют на рекламу"],
+  c:1, vok:"Именно так работает этот рынок", vno:"Истина посередине — и она важнее крайностей",
+  body:`<div class="ititle">🚀 COVID ускорил рекламный рынок — не уничтожил его</div>
+<div class="itext">В 2020 году общий рекламный рынок слегка просел, но <strong>цифровая реклама выросла на 8%</strong> — даже в год пандемии. А потом случился настоящий взрыв. COVID не убил рекламу — он показал что без неё экономика не работает, и ускорил переход в digital.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Digital реклама 2020</div><div class="bt"><div class="bf g" data-w="27"></div></div><div class="bv">+8%</div></div>
+  <div class="bi"><div class="bl">Инфлюенс-маркет. 2020</div><div class="bt"><div class="bf g" data-w="58"></div></div><div class="bv">+35%</div></div>
+  <div class="bi"><div class="bl">Facebook реклама 2021</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">+56%</div></div>
+  <div class="bi"><div class="bl">Digital рынок 2021</div><div class="bt"><div class="bf g" data-w="83"></div></div><div class="bv">+30%</div></div>
+  <div class="bi"><div class="bl">Рынок РФ 2023</div><div class="bt"><div class="bf g" data-w="83"></div></div><div class="bv">+30%</div></div>
+</div>
+<div class="itext"><strong>Что рождают кризисы:</strong> каждый кризис создаёт <em>новые рекламные форматы и платформы</em>. 2008 — социальные сети стали рекламными площадками. 2020 — TikTok взлетел, Instagram Live вырос на 50%, инфлюенс-маркетинг стал нормой. 2022 — Telegram, ВКонтакте, Яндекс забрали бюджеты ушедших платформ.</div>
+<div class="bquote">Цифровая реклама удвоилась с 2019 по 2024 год — COVID не смог её остановить, он лишь ускорил переход в digital. (DataReportal Digital 2025)</div>
+<div class="sc"><div class="sc-t">Кризисы не убивают рекламу.<br><span>Они создают новые инструменты.</span><br><br>Тот кто первым их осваивает — <span>зарабатывает больше всех.</span><br><br>Так было всегда. Так будет и дальше.</div></div>
+<div class="src">📚 DataReportal Digital 2025 / Hurrdat Marketing / Econsultancy / influencermarketinghub.com</div>`
+},
+{
+  q:"Офлайн-реклама — умирает или растёт?",
+  sub:"Многие думают, что digital убил традиционную рекламу. Проверим",
+  opts:["Умирает — все бюджеты ушли в интернет","Офлайн стагнирует, но ещё держится","Растёт, особенно цифровые форматы — +82% в России за 2024","Офлайн-реклама уже не существует как отдельный рынок"],
+  c:2, vok:"Верно! Офлайн не умер — он эволюционировал", vno:"На самом деле офлайн-реклама переживает ренессанс",
+  body:`<div class="ititle">🏙️ Офлайн-реклама: смерть сильно преувеличена</div>
+<div class="itext">По данным <strong>GWI (DataReportal Digital 2025)</strong>: <em>73% интернет-пользователей</em> по-прежнему регулярно узнают о новых брендах через традиционные медиа — ТВ, наружку, радио. Офлайн-реклама формирует доверие которое digital не даёт.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">+45%</div><div class="sbl">Рост наружной рекламы в России за 2024 г. (АКАР)</div></div>
+  <div class="sbox"><div class="sbv">+82%</div><div class="sbl">Рост цифровых рекламных конструкций в России 2024</div></div>
+  <div class="sbox"><div class="sbv">73%</div><div class="sbl">Пользователей узнают бренды через офлайн-каналы (GWI)</div></div>
+  <div class="sbox"><div class="sbv">97 млрд ₽</div><div class="sbl">Объём наружной рекламы России в 2024 году</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem">В России наружная реклама выросла до <em>97 млрд рублей</em> в 2024 году. Цифровые конструкции — <em>54,6 млрд (+82%)</em>. Классические форматы немного снизились, но цифровые компенсировали это с огромным запасом.</div>
+<div class="asq">
+  <div class="asqt">Вам все хотят продавать только онлайн-инструменты, потому что это просто. Но если мы говорим о профессионализме — о том, чтобы реализовывать любой желаемый результат клиента — мы будем неэффективны без знания офлайн-рекламы.<br><br>В 2026 году это не профессионал в рекламе, если он работает только в нескольких социальных сетях. Это дилетант, который не просто так боится любых изменений. Когда вы уверенно стоите на ногах и управляете любым рекламным процессом — вы востребованы и высокооплачиваемы.</div>
+  <div class="asqa">Александра Самородова</div>
+</div>
+<div class="sc"><div class="sc-t">Офлайн-реклама не умерла.<br><span>73% людей узнают о новых брендах именно через неё.</span><br><br>Специалист, который умеет <span>и онлайн, и офлайн</span> — стоит в 2–3 раза дороже того, кто умеет только одно.</div></div>
+<div class="src">📚 АКАР 2024 / DataReportal Digital 2025 (GWI) / AdIndex</div>`
+},
+{
+  q:"Реклама у блогеров в России — это большой рынок?",
+  sub:"По данным АКАР, первое комплексное исследование рынка блогеров в 2024 г.",
+  opts:["Нет — это нишевая история для малого бизнеса, пара миллиардов","Около 57–60 миллиардов рублей в год","Меньше 10 миллиардов — всё ушло в маркетплейсы","Рынок блогеров схлопнулся после закона о маркировке"],
+  c:1, vok:"Правильно! Рынок оказался гораздо больше, чем думали", vno:"Реальный масштаб рынка вас удивит",
+  body:`<div class="ititle">📱 Рынок блогеров России — первые реальные данные АКАР</div>
+<div class="itext">В 2025 году <strong>АКАР совместно с АЦ РИР</strong> впервые провели комплексное исследование. Результат: <em>57–60 млрд рублей</em> в 2024 году — в несколько раз больше прежних оценок. Закон о маркировке и блокировка Instagram не уничтожили рынок — они его перестроили.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">57–60 млрд ₽</div><div class="sbl">Объём рынка блогеров РФ в 2024 г. (АКАР)</div></div>
+  <div class="sbox"><div class="sbv">80%</div><div class="sbl">Инвестиций — 500 крупнейших рекламодателей</div></div>
+  <div class="sbox"><div class="sbv">+300%</div><div class="sbl">Рост рекламы в Telegram за год (AdIndex)</div></div>
+  <div class="sbox"><div class="sbv">97%</div><div class="sbl">Охватов Stories сохранилось у блогеров vs 2022</div></div>
+</div>
+<div class="itext"><strong>Что случилось после блокировки Instagram:</strong> блогеры и бренды перебрались в Telegram, ВКонтакте, Яндекс.Дзен. Появились новые механики — закрытые каналы, подписные модели, нативные интеграции. Закон о маркировке создал новые форматы работы, которые знает только 10% рынка.</div>
+<div class="bquote">«Для малого и среднего бизнеса блогеры зачастую — единственный доступный маркетинговый инструмент. Реальный объём рынка приближается к 60 млрд рублей.» — АКАР, 2025</div>
+<div class="sc"><div class="sc-t">Запрет платформы не убил рекламу у блогеров.<br><span>Он убрал с рынка тех, кто умел работать только там.</span><br><br>Специалист, который знает новые форматы и умеет адаптироваться — <span>сейчас зарабатывает больше, чем до блокировки.</span></div></div>
+<div class="src">📚 АКАР + АЦ РИР 2025 / Bloomberg / AdIndex / CNews</div>`
+},
+{
+  q:"Каким будет мировой рынок рекламы к 2035 году?",
+  sub:"Прогноз ведущих аналитических агентств на 10 лет вперёд",
+  opts:["Сохранится на уровне 2025 — рынок достиг насыщения","Вырастет до $800–900 миллиардов","Вырастет до $1,5–2 триллионов — рост в 2 раза","Упадёт из-за развития ИИ"],
+  c:2, vok:"Именно! Рынок удвоится", vno:"Прогнозы аналитиков гораздо оптимистичнее",
+  body:`<div class="ititle">🔭 Рынок рекламы 2035 — прогнозы ведущих агентств</div>
+<div class="itext">Ключевые аналитические компании сходятся в одном: рынок рекламы продолжит расти двузначными темпами минимум до 2035 года. Это не мнение — это расчёты на основе исторических данных.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">2025 (факт)</div><div class="bt"><div class="bf" data-w="46"></div></div><div class="bv">$740B</div></div>
+  <div class="bi"><div class="bl">2030 (прогноз)</div><div class="bt"><div class="bf y" data-w="72"></div></div><div class="bv">~$1,15T</div></div>
+  <div class="bi"><div class="bl">2035 (прогноз)</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">$1,6T</div></div>
+</div>
+<div class="itext"><strong>А что с ИИ?</strong> ИИ не может заменить человека, в чьих руках — <em>маркетинговая стратегия, рекламный бюджет и коммуникация с клиентом</em>. ИИ — инструмент. Специалист — тот кто им управляет. Профессии в рекламе будут развиваться и в онлайн, и в офлайн. Рынок труда подтверждает: спрос на специалистов вырос на 16,4% за год.</div>
+<div class="sc"><div class="sc-t">Рынок рекламы удвоится к 2035 году.<br><br><span>Это официальный прогноз Precedence Research, Statista, DataReportal.</span><br><br>Войти в профессию сейчас — значит <span>оказаться в начале кривой роста.</span></div></div>
+<div class="src">📚 Precedence Research 2025 / Statista 2025 / DataReportal Digital 2025</div>`
+},
+{
+  q:"Сколько зарабатывают специалисты в рекламе в России в 2025 году?",
+  sub:"Данные hh.ru, ADPASS, Cossa — реальный рынок труда",
+  opts:["Профессия не очень оплачиваемая — потолок низкий","Чем больше инструментов знаешь — тем выше доход, и рост продолжается каждый год","Все зарабатывают одинаково — рынок стандартизирован","Профессия исчезает, спрос падает"],
+  c:1, vok:"Верно! Разброс огромный — и потолка фактически нет", vno:"Реальная картина совсем другая",
+  body:`<div class="ititle">💼 Доходы в рекламе: чем больше инструментов — тем выше доход</div>
+<div class="itext">По данным <strong>wewannamarketing + hh.ru (2024)</strong>: медианная зарплата специалистов в маркетинге и рекламе выросла на <em>17% за год</em>. Спрос на специалистов вырос на <em>16,4%</em>. Доходы фрилансеров в digital выросли на <em>+25%</em> за 2025 год. И это продолжается каждый год.</div>
+<div class="itext"><strong>Почему разрыв в доходах такой большой?</strong> SMM-специалист ведёт страницы в соцсетях — это один инструмент. Комплексный специалист по рекламе управляет всем рекламным процессом клиента: онлайн-площадки, блогеры, офлайн-реклама, стратегия, аналитика. <em>Клиент платит не за инструмент — он платит за результат.</em> Чем шире спектр инструментов, тем выше ценность специалиста — и тем выше оплата.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Знает 1 инструмент (SMM)</div><div class="bt"><div class="bf b" data-w="22"></div></div><div class="bv">базовый доход</div></div>
+  <div class="bi"><div class="bl">Знает 2–3 инструмента</div><div class="bt"><div class="bf b" data-w="45"></div></div><div class="bv">в 2× выше</div></div>
+  <div class="bi"><div class="bl">Знает онлайн + офлайн</div><div class="bt"><div class="bf y" data-w="70"></div></div><div class="bv">в 3–4× выше</div></div>
+  <div class="bi"><div class="bl">Комплексный маркетолог</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">в 5–7× выше</div></div>
+</div>
+<div class="itext" style="margin-top:0.75rem"><strong>Комиссия за закупку рекламы:</strong> в 2021 году — <em>10% от рекламного бюджета</em>. В 2025 году — <em>20–30%</em>. За 4 года комиссия выросла втрое — потому что вырос рынок и выросла ценность специалиста. Плюс масса других высокооплачиваемых услуг: стратегия, UGC, контент-завод, маркировка, офлайн.</div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">+17%</div><div class="sbl">Рост медианных зарплат в маркетинге за 2024 г.</div></div>
+  <div class="sbox"><div class="sbv">+25%</div><div class="sbl">Рост доходов фрилансеров в digital за 2025 г.</div></div>
+  <div class="sbox"><div class="sbv">+16,4%</div><div class="sbl">Рост спроса на маркетинговых специалистов</div></div>
+  <div class="sbox"><div class="sbv">×3</div><div class="sbl">Разница в доходе: специалист с 1 инструментом vs комплексный</div></div>
+</div>
+<div class="sc"><div class="sc-t">Реклама — одна из немногих отраслей, где <strong>доход специалиста растёт с каждым годом.</strong><br><br>Не потому что так договорились. А потому что рынок рекламы растёт — и растёт стоимость тех, кто умеет в нём работать.<br><br>И <strong>чем больше инструментов ты знаешь — тем дальше ты от любого потолка.</strong></div></div>
+<div class="src">📚 wewannamarketing + hh.ru / ADPASS / Cossa / Solar Staff 2024–2025</div>`
+},
+{
+  q:"Реклама у блогеров — это только Instagram и Telegram?",
+  sub:"Где ещё размещают рекламу бренды в России в 2025 году",
+  opts:["Да, только эти две платформы — остальное несущественно","Ещё ВКонтакте, но это всё","Нет — 6+ платформ: YouTube, VK, TikTok, Дзен, Telegram, ВКонтакте + офлайн-интеграции","Реклама у блогеров работает только в Instagram"],
+  c:2, vok:"Верно! Профессионал работает с любой площадкой", vno:"Рынок гораздо шире",
+  body:`<div class="ititle">📲 Рекламные платформы в России 2025 — полная картина</div>
+<div class="itext">Специалист по рекламе в 2026 году работает <strong>на всех платформах одновременно</strong>. Клиент платит не за «пост в Instagram» — он платит за результат. Результат можно получить через любую площадку.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">Telegram</div><div class="bt"><div class="bf" data-w="100"></div></div><div class="bv">+300% рост рекл.</div></div>
+  <div class="bi"><div class="bl">ВКонтакте</div><div class="bt"><div class="bf b" data-w="60"></div></div><div class="bv">активно растёт</div></div>
+  <div class="bi"><div class="bl">YouTube</div><div class="bt"><div class="bf y" data-w="55"></div></div><div class="bv">интеграции</div></div>
+  <div class="bi"><div class="bl">Яндекс.Дзен</div><div class="bt"><div class="bf g" data-w="40"></div></div><div class="bv">нативный контент</div></div>
+  <div class="bi"><div class="bl">TikTok</div><div class="bt"><div class="bf p" data-w="35"></div></div><div class="bv">активно</div></div>
+  <div class="bi"><div class="bl">Instagram (VPN)</div><div class="bt"><div class="bf r2" data-w="30"></div></div><div class="bv">всё ещё работает</div></div>
+</div>
+<div class="itext">Плюс <strong>офлайн-интеграции с блогерами</strong>: выход на ТВ, участие в мероприятиях, наружная реклама с лицом блогера. Это отдельный высокооплачиваемый рынок.</div>
+<div class="sc"><div class="sc-t">Специалист, который умеет работать <span>только в одной сети</span> — теряет 80% рынка.<br><br>Специалист, который работает <span>на 6+ платформах</span> + офлайн — нужен всем клиентам без исключения.</div></div>
+<div class="src">📚 AdIndex / АКАР / Bloomberg 2025</div>`
+},
+{
+  q:"Почему бизнес в России продолжает увеличивать рекламные бюджеты?",
+  sub:"Даже несмотря на высокую ключевую ставку и экономические ограничения",
+  opts:["Бизнес не увеличивает — это миф","Потому что реклама это обязательный расход по закону","Потому что без рекламы бизнес теряет клиентов быстрее, чем экономит","Из-за государственного субсидирования"],
+  c:2, vok:"Именно! Реклама — это не расход, это инвестиция с прямой отдачей", vno:"Логика рынка другая",
+  body:`<div class="ititle">📊 Почему рекламные бюджеты растут даже в кризис</div>
+<div class="itext">Топ-20 крупнейших рекламодателей России — <strong>Сбер, Яндекс, Ozon, Wildberries, МТС</strong>. Это компании из самых разных отраслей. Что у них общего? Они понимают: <em>реклама это не затраты, это инвестиция в продажи</em>.</div>
+<div class="itext">В 2024 году рекламные расходы 30 крупнейших рекламодателей выросли несмотря на: высокую ключевую ставку, сокращение потребительских расходов, санкционное давление. <strong>Потому что без рекламы продажи падают быстрее любого кризиса.</strong></div>
+<div class="sgrid">
+  <div class="sbox"><div class="sbv">2,1 трлн ₽</div><div class="sbl">Весь рынок маркетинговых коммуникаций России в 2024</div></div>
+  <div class="sbox"><div class="sbv">+25%</div><div class="sbl">Рост расходов на креатив у средних рекламодателей</div></div>
+  <div class="sbox"><div class="sbv">₽900+ млрд</div><div class="sbl">Инвестиции в рекламу на e-commerce площадках 2025</div></div>
+</div>
+<div class="bquote">«Российский рынок маркетинговых коммуникаций продолжает демонстрировать фантастическую динамику.» — Сергей Веселов, вице-президент АКАР, 2025</div>
+<div class="sc"><div class="sc-t">Бизнес платит за рекламу не потому что хочет.<br><span>Бизнес платит за рекламу потому что без неё умирает.</span><br><br>Это значит что <span>специалисты по рекламе нужны всегда — в любой экономической ситуации.</span></div></div>
+<div class="src">📚 АКАР / Sostav.ru / TAdviser 2024–2025</div>`
+},
+{
+  q:"Чем маркетолог в сфере рекламы отличается от обычного SMM-специалиста?",
+  sub:"В чём принципиальная разница в доходе и востребованности",
+  opts:["Ничем — это одно и то же","SMM-специалист зарабатывает больше","Маркетолог в рекламе управляет всем рекламным процессом клиента — и онлайн, и офлайн, стратегия + инструменты + результат в деньгах","Маркетолог только составляет стратегии, без практики"],
+  c:2, vok:"Верно! В этом вся разница в доходе и ценности для клиента", vno:"Разница принципиальная — и она напрямую влияет на доход",
+  body:`<div class="ititle">🎯 Маркетолог в рекламе vs SMM-специалист: разница в деньгах</div>
+<div class="itext">SMM-специалист ведёт соцсети. <strong>Маркетолог в сфере рекламы</strong> — это правая рука собственника бизнеса. Он управляет всем рекламным процессом: от стратегии до конкретного результата в деньгах клиента.</div>
+<div class="drow">
+  <div class="bi"><div class="bl">SMM-специалист</div><div class="bt"><div class="bf r2" data-w="25"></div></div><div class="bv">57К ₽ / мес</div></div>
+  <div class="bi"><div class="bl">Таргетолог</div><div class="bt"><div class="bf y" data-w="42"></div></div><div class="bv">70–100К ₽</div></div>
+  <div class="bi"><div class="bl">Закупщик рекламы</div><div class="bt"><div class="bf b" data-w="55"></div></div><div class="bv">80–150К ₽</div></div>
+  <div class="bi"><div class="bl">Комплексный маркетолог</div><div class="bt"><div class="bf g" data-w="100"></div></div><div class="bv">200–500К+ ₽</div></div>
+</div>
+<div class="itext"><strong>Что умеет маркетолог в рекламе:</strong> закупка рекламы у блогеров (6 соцсетей), продажа рекламы, контент-завод, UGC-контент, таргет ВКонтакте, офлайн-реклама, работа со СМИ, маркетинговая стратегия, маркировка рекламы. <em>Это 10+ видов услуг с одного клиента.</em></div>
+
+<div class="sc"><div class="sc-t">SMM-специалист продаёт один инструмент.<br>Маркетолог в рекламе <span>продаёт результат.</span><br><br>Клиент всегда платит больше за результат.<br><span>В 2–5 раз больше.</span></div></div>
+<div class="src">📚 ADPASS / Школа Александры Самородовой / hh.ru 2025</div>`
+}
+];
+
+let cur=0, sc=0, ans_done=false;
+
+function startQuiz(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  render();
+}
+function render(){
+  ans_done=false;
+  const q=Q[cur];
+  updProg();
+  const L=['А','Б','В','Г'];
+  document.getElementById('qCont').innerHTML=`
+    <div class="q-card">
+      <div class="q-head">
+        <div class="q-num">ВОПРОС ${cur+1} ИЗ ${Q.length}</div>
+        <div class="q-text">${q.q}</div>
+        ${q.sub?`<div class="q-sub">${q.sub}</div>`:''}
+      </div>
+      <div class="q-body">
+        <div class="options" id="opts">
+          ${q.opts.map((o,i)=>`
+            <div class="opt" id="o${i}" onclick="pick(${i})">
+              <div class="opt-l">${L[i]}</div>
+              <div class="opt-t">${o}</div>
+              <div class="opt-i" id="ic${i}"></div>
+            </div>`).join('')}
+        </div>
+        <div class="ab" id="ab">
+          <div class="verdict" id="vd"></div>
+          <div class="insight">${q.body}</div>
+          <button class="btn-next" onclick="nxt()">${cur<Q.length-1?'Следующий вопрос →':'Посмотреть результат →'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+function pick(i){
+  if(ans_done)return;
+  ans_done=true;
+  const q=Q[cur];
+  document.querySelectorAll('.opt').forEach(o=>o.classList.add('disabled'));
+  if(i===q.c){
+    sc++;
+    document.getElementById('o'+i).classList.add('correct');
+    document.getElementById('ic'+i).textContent='✓';
+    const v=document.getElementById('vd');
+    v.className='verdict ok';
+    v.innerHTML='✓ &nbsp;'+q.vok;
+  } else {
+    document.getElementById('o'+i).classList.add('wrong');
+    document.getElementById('ic'+i).textContent='✗';
+    document.getElementById('o'+q.c).classList.add('correct');
+    document.getElementById('ic'+q.c).textContent='✓';
+    const v=document.getElementById('vd');
+    v.className='verdict no';
+    v.innerHTML='✗ &nbsp;'+q.vno;
+  }
+  const ab=document.getElementById('ab');
+  ab.classList.add('show');
+  setTimeout(()=>{
+    document.querySelectorAll('.bf[data-w]').forEach(b=>{b.style.width=b.dataset.w+'%';});
+    ab.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },150);
+}
+function nxt(){
+  cur++;
+  if(cur>=Q.length){showScore();return;}
+  render();
+  document.getElementById('qCont').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function updProg(){
+  const p=(cur/Q.length)*100;
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('ptxt').textContent=cur+' / '+Q.length;
+}
+function showScore(){
+  document.getElementById('qWrap').style.display='none';
+  document.getElementById('pf').style.width='100%';
+  document.getElementById('ptxt').textContent=Q.length+' / '+Q.length;
+  const ss=document.getElementById('scoreScr');
+  ss.classList.add('show');
+  document.getElementById('sNum').textContent=sc;
+  document.getElementById('sDen').textContent='из '+Q.length;
+  const T=['Отличный старт!','Начало положено','Хороший старт','Неплохо!','Хорошо!','Хороший результат!','Очень хорошо!','Отлично!','Отлично!','Блестяще!','Блестяще!','Почти всё!','Эксперт!'];
+  const S=['Большинство людей не знают этих цифр — теперь вы знаете. Рекламный рынок один из крупнейших в мире.','Рынок рекламы оказался неожиданно большим, правда? Это только начало.','Вы уже видите масштаб. Продолжайте — самое интересное впереди.','Вы понимаете почему реклама — серьёзная профессиональная сфера.','Хороший результат. Вы видите рынок по-другому.','Вы знаете о рынке рекламы больше, чем большинство.','Отличный уровень. Вы видите рынок изнутри — это уже фора.','Вы смотрите на рекламу как специалист.','Безупречно. Вы понимаете этот рынок на глубоком уровне.','Профессионально.','Выдающийся результат.','Безупречно.','Эксперт уровня специалиста.'];
+  document.getElementById('sTit').textContent=T[sc]||'Отлично!';
+  document.getElementById('sSub').textContent=S[sc]||'';
+  ss.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function restart(){
+  cur=0;sc=0;ans_done=false;
+  document.getElementById('scoreScr').classList.remove('show');
+  document.getElementById('qWrap').style.display='block';
+  render();
+  document.getElementById('qWrap').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
